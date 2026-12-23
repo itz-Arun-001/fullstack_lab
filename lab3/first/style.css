@@ -1,0 +1,123 @@
+/* Colours inspired by red brick, stone and campus trees */
+:root {
+  --bg: #f3f4f0;
+  --text: #1f2a24;
+  --brick: #96382b;
+  --leaf: #2f5d46;
+  --on-brick: #fff;
+  --line: #c9cfc5;
+}
+:root.dark {
+  --bg: #14201a;
+  --text: #e6ebe4;
+  --brick: #7a2e24;
+  --leaf: #9fcbb0;
+  --line: #34463b;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    1.1rem/1.65 "Source Sans 3",
+    system-ui,
+    sans-serif;
+}
+
+/* Arch-shaped header */
+header {
+  position: relative;
+  max-width: 46rem;
+  margin: 1.5rem auto 0;
+  padding: 5rem 2rem 2.5rem;
+  text-align: center;
+  background: var(--brick);
+  color: var(--on-brick);
+  border-radius: 50% 50% 0 0 / 12rem 12rem 0 0;
+}
+h1,
+h2,
+h3 {
+  font-family: Fraunces, Georgia, serif;
+  line-height: 1.2;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+}
+h2 {
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+}
+header p {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+section {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+h3 {
+  margin: 0.5rem 0;
+  color: var(--leaf);
+}
+h3 button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+h3 button::after {
+  content: "+";
+}
+h3 button[aria-expanded="true"]::after {
+  content: "−";
+}
+.quote {
+  border: 0;
+  text-align: center;
+  padding-top: 2rem;
+}
+.quote p {
+  font:
+    600 1.5rem/1.4 Fraunces,
+    Georgia,
+    serif;
+}
+
+#theme {
+  position: absolute;
+  bottom: -3rem;
+  right: 1.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+main {
+  padding-top: 3.5rem;
+}
+button:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
